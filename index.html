@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="DON Fight Arena — тактический файтинг нового поколения на Cube Network. Децентрализованная валидация, P2P-рынок и настоящая собственность.">
+    <meta name="theme-color" content="#050505">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="DON Fight Arena — Web3 Tactical Fighting">
+    <meta property="og:description" content="Возрождение классического тактического файтинга с децентрализованной валидацией, P2P-рынком и криптографической честностью.">
+    <meta property="og:image" content="assets/gifs/5.gif">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+
+    <title>DON FIGHT ARENA • Web3 Presentation</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: #050505;
+            color: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #3b82f6;
+        }
+
+        .big-statement {
+            font-size: clamp(2.05rem, 5.8vw, 3.65rem);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.028em;
+        }
+
+        .presentation-section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        .vertical-video-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.42;
+        }
+
+        .pitch-visual {
+            width: 100%;
+            max-width: 540px;
+            border-radius: 18px;
+            box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.65);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .tech-term {
+            color: #60a5fa;
+            font-weight: 500;
+        }
+
+        .music-btn {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 100;
+            background: rgba(10,10,10,0.7);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(16px);
+        }
+
+        .stat {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .lang-btn.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .lang-btn:not(.active) {
+            color: rgba(255,255,255,0.6);
+        }
+        .lang-btn:not(.active):hover {
+            color: rgba(255,255,255,0.95);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- MUSIC -->
+    <audio id="bg-music" loop>
+        <source src="assets/DON FIGHT ARENA.mp3" type="audio/mpeg">
+    </audio>
+    
+    <button onclick="toggleMusic()" id="music-btn"
+            class="music-btn flex items-center gap-x-2 px-4 py-2 rounded-2xl text-sm hover:bg-[#111] transition border border-white/10">
+        <i class="fa-solid fa-volume-up w-4" id="music-icon"></i>
+        <span id="music-text" class="font-medium text-xs tracking-wider" data-i18n="music">МУЗЫКА</span>
+    </button>
+
+    <!-- NAV -->
+    <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#050505]/90 backdrop-blur-2xl">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-8 h-8 rounded-2xl bg-gradient-to-br from-blue-600 to-red-600 flex items-center justify-center">
+                    <span class="font-bold text-sm tracking-[-1.5px]">DF</span>
+                </div>
+                <div class="font-semibold text-[21px] tracking-[-0.5px]">DON FIGHT ARENA</div>
+            </div>
+            
+            <div class="flex items-center gap-x-2 text-sm">
+                <!-- Language Switcher -->
+                <div class="flex items-center rounded-full border border-white/15 p-0.5 text-xs mr-1">
+                    <button onclick="setLanguage('ru')" 
+                            class="lang-btn px-2.5 py-1 rounded-full transition" 
+                            data-lang-btn="ru">RU</button>
+                    <button onclick="setLanguage('en')" 
+                            class="lang-btn px-2.5 py-1 rounded-full transition" 
+                            data-lang-btn="en">EN</button>
+                </div>
+
+                <a href="#gameplay" class="hidden md:block px-4 py-2 text-white/70 hover:text-white transition" data-i18n="nav_gameplay">Геймплей</a>
+                <a href="#security" class="hidden md:block px-4 py-2 text-white/70 hover:text-white transition" data-i18n="nav_security">Безопасность</a>
+                <a href="#architecture" class="hidden md:block px-4 py-2 text-white/70 hover:text-white transition" data-i18n="nav_architecture">Архитектура</a>
+                
+                <a href="https://t.me/DON_Fight_Arena_bot?game=don_fight" target="_blank" rel="noopener"
+                   class="ml-3 px-7 py-[10px] bg-white text-black rounded-2xl text-sm font-semibold hover:bg-white/95 transition flex items-center gap-x-2"
+                   data-i18n="nav_play">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>Открыть в Telegram</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="min-h-[100dvh] flex items-center justify-center relative pt-16 overflow-hidden">
+        <video autoplay muted loop playsinline class="vertical-video-bg" src="assets/videos/background.mp4"></video>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/90"></div>
+        
+        <div class="relative z-10 max-w-5xl px-6 text-center pt-6">
+            <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full border border-white/15 bg-white/5 text-xs tracking-[2.5px] mb-8">
+                CUBE NETWORK • DECENTRALIZED VALIDATION
+            </div>
+            
+            <h1 class="text-[68px] md:text-[88px] leading-[0.88] font-display tracking-[-4.2px] mb-6">
+                DON FIGHT<br>ARENA
+            </h1>
+            
+            <p class="max-w-[620px] mx-auto text-2xl md:text-[27px] text-white/85 tracking-[-0.2px] leading-tight" data-i18n="hero_subtitle">
+                Тактический файтинг, построенный на принципах<br>Web3: криптографическая честность, настоящая собственность и децентрализованное доверие.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+                <a href="https://t.me/DON_Fight_Arena_bot?game=don_fight" target="_blank" rel="noopener"
+                   class="px-11 py-4 bg-white text-black rounded-2xl font-semibold text-[17px] flex items-center justify-center gap-x-3 hover:bg-white/95 transition shadow-xl"
+                   data-i18n="hero_cta_play">
+                    <i class="fa-brands fa-telegram text-xl"></i>
+                    <span>Запустить в Telegram</span>
+                </a>
+                <a href="#gameplay" class="px-8 py-4 border border-white/25 hover:bg-white/5 rounded-2xl font-medium text-[17px] transition flex items-center justify-center gap-x-2"
+                   data-i18n="hero_cta_learn">
+                    Изучить механики
+                </a>
+            </div>
+            
+            <div class="mt-8 text-xs text-white/40 tracking-widest" data-i18n="hero_badge">РАБОТАЕТ КАК TELEGRAM MINI APP • БЕЗ ЗАГРУЗКИ</div>
+        </div>
+    </section>
+
+    <!-- GAMEPLAY DEEP DIVE -->
+    <section id="gameplay" class="max-w-5xl mx-auto px-6 pt-16 pb-20 border-b border-white/10">
+        <div class="max-w-2xl mb-12">
+            <div class="section-label mb-3">THE CORE LOOP</div>
+            <h2 class="big-statement" data-i18n="gameplay_title">Возрождение классики.<br>Тактический файтинг с простой механикой.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-x-12 gap-y-10 items-center">
+            <div class="md:col-span-7 text-[17px] text-white/80 leading-relaxed space-y-6">
+                <p data-i18n="gameplay_p1">Каждый раунд игрок выбирает комбинацию из трёх зон защиты и трёх зон атаки. Это и есть 6-битный код. Побеждает тот, кто лучше прочитал намерения противника.</p>
+                
+                <p data-i18n="gameplay_p2">Здесь нет спама комбо и реакции на миллисекунды. Здесь решает способность предугадывать, блефовать и управлять стаминой. Один неверный выбор — и ты открываешься под решающий удар.</p>
+                
+                <div class="pt-2">
+                    <div class="text-white font-medium mb-2" data-i18n="gameplay_feel_title">Что чувствует игрок:</div>
+                    <ul class="space-y-1.5 text-white/75 text-[15.5px]">
+                        <li data-i18n="gameplay_feel_1">• Постоянное напряжение: «Куда он ударит в этот раз?»</li>
+                        <li data-i18n="gameplay_feel_2">• Глубокую тактическую дуэль внутри каждого матча</li>
+                        <li data-i18n="gameplay_feel_3">• Реальные последствия каждого решения — без рандома</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Interactive 6-bit -->
+            <div class="md:col-span-5">
+                <div class="glass rounded-3xl p-7">
+                    <div class="text-xs tracking-widest text-white/50 mb-4" data-i18n="gameplay_try">ПОПРОБУЙТЕ САМИ</div>
+                    
+                    <div class="mb-5">
+                        <div class="text-blue-400 text-xs font-semibold tracking-widest mb-2" data-i18n="zone_defense">ЗАЩИТА</div>
+                        <div class="flex gap-3" id="defense-zones"></div>
+                    </div>
+                    <div>
+                        <div class="text-red-400 text-xs font-semibold tracking-widest mb-2" data-i18n="zone_attack">АТАКА</div>
+                        <div class="flex gap-3" id="attack-zones"></div>
+                    </div>
+                    
+                    <div class="mt-6 pt-5 border-t border-white/10">
+                        <div class="text-[10px] text-white/40 mb-1.5 tracking-widest" data-i18n="gameplay_code_label">ВАШ КОД</div>
+                        <div id="code-display" class="font-display text-4xl tracking-[8px] font-semibold cursor-pointer select-all bg-black/60 py-3 rounded-2xl text-center">000 000</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gameplay Video -->
+            <div class="mt-14 pt-10 border-t border-white/10">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-y-3 mb-5">
+                    <div>
+                        <div class="section-label mb-1.5" data-i18n="gameplay_video_label">REAL GAMEPLAY</div>
+                        <div class="text-2xl font-semibold tracking-tight" data-i18n="gameplay_video_title">Как это выглядит в игре</div>
+                    </div>
+                    <div class="text-sm text-white/50" data-i18n="gameplay_video_sub">Воспроизведите видео, чтобы увидеть реальный геймплей</div>
+                </div>
+
+                <video 
+                    src="assets/videos/background.mp4"  <!-- TODO: Replace with compressed gameplay.mp4 later -->
+                    controls 
+                    playsinline 
+                    preload="metadata"
+                    class="w-full rounded-3xl border border-white/10 bg-black"
+                    style="max-height: 520px; object-fit: contain;">
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY AS FOUNDATION -->
+    <section id="security" class="presentation-section border-b border-white/10 bg-[#0a0a0a]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-3xl mb-10">
+                <div class="section-label mb-3">SECURITY BY ARCHITECTURE</div>
+                <h2 class="big-statement" data-i18n="security_title">Честность, встроенная в инфраструктуру</h2>
+                <p class="mt-4 text-xl text-white/75" data-i18n="security_sub">В DON Fight Arena результат боя не зависит от доверия к серверу. Он криптографически подтверждается участниками самой игры.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass rounded-3xl p-8">
+                    <div class="uppercase text-xs tracking-[1.5px] text-white/50 mb-4">КРИПТОГРАФИЧЕСКАЯ ЧЕСТНОСТЬ</div>
+                    <div class="space-y-4 text-[15.5px] text-white/80">
+                        <div>Каждое действие игрока подписывается его приватным ключом.</div>
+                        <div>Все участники куба получают данные о ходе и независимо выполняют механику боя.</div>
+                        <div>Если 80% куба пришли к одинаковому результату — он считается финальным и неоспоримым.</div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-3xl p-8">
+                    <div class="uppercase text-xs tracking-[1.5px] text-white/50 mb-4">ANTI-CHEAT НА УРОВНЕ СЕТИ</div>
+                    <div class="space-y-4 text-[15.5px] text-white/80">
+                        <div>При подозрительном поведении 20–30 валидаторов автоматически формируют <span class="text-white">Fraud Proof</span>.</div>
+                        <div>Система мгновенно реагирует: читер дисквалифицируется, его ставка аннулируется.</div>
+                        <div>Нет центрального сервера, который можно взломать или подкупить.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUBE NETWORK ARCHITECTURE -->
+    <section id="architecture" class="max-w-6xl mx-auto px-6 py-20 border-b border-white/10">
+        <div class="mb-12">
+            <div class="section-label mb-3">CUBE NETWORK</div>
+            <h2 class="big-statement" data-i18n="architecture_title">Шардинг на уровне геймплея</h2>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-x-10 gap-y-10">
+            <div class="md:col-span-5 text-[15.8px] text-white/80 leading-relaxed">
+                <span data-i18n="architecture_intro">Вместо того чтобы загружать всех игроков на один центральный сервер, мы делим участников турнира на независимые «кубы» по 100–200 человек. Каждый куб работает как мини-сеть.</span>
+            </div>
+            
+            <div class="md:col-span-7 space-y-6 text-sm">
+                <div class="flex gap-4">
+                    <div class="w-5 h-5 mt-1 flex-shrink-0"><i class="fa-solid fa-link text-blue-400"></i></div>
+                    <div><span class="font-semibold">Libp2p</span> — обеспечивает поиск соседей и прямую зашифрованную коммуникацию внутри куба без участия центральных серверов.</div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-5 h-5 mt-1 flex-shrink-0"><i class="fa-solid fa-broadcast-tower text-blue-400"></i></div>
+                    <div><span class="font-semibold">Gossipsub</span> — протокол распространения событий. Все ходы боя транслируются только внутри своего куба.</div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-5 h-5 mt-1 flex-shrink-0"><i class="fa-solid fa-shield-halved text-blue-400"></i></div>
+                    <div><span class="font-semibold">Noise Protocol</span> — все каналы связи зашифрованы end-to-end. Даже мы не видим содержимое пакетов.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART CONTRACT + SETTLEMENT -->
+    <section class="presentation-section border-b border-white/10 bg-[#0a0a0a]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-2xl mb-10">
+                <div class="section-label mb-3">ON-CHAIN SETTLEMENT</div>
+                <h3 class="big-statement" data-i18n="settlement_title">«Верховный Судья» — смарт-контракт</h3>
+            </div>
+
+            <div class="max-w-3xl text-[15.5px] text-white/75 leading-relaxed">
+                <span data-i18n="settlement_text">Смарт-контракт не вмешивается в процесс боя. Он получает только финальный отчёт куба, подписанный большинством его участников (мультисиг).<br><br>
+                Если куб подтвердил, что игрок победил — Nexus Lab исполняет выплату в DON. Без доверия. Без возможности манипуляции.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEXUS DEAL (P2P) -->
+    <section class="presentation-section border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-x-12 items-center">
+                <div class="md:col-span-6">
+                    <div class="section-label mb-3">TRUST-MINIMIZED TRADING</div>
+                    <h3 class="big-statement mb-6" data-i18n="deal_title">Nexus Deal — P2P-рынок без посредников</h3>
+                    
+                    <div class="space-y-5 text-[15.5px] text-white/80">
+                        <p data-i18n="deal_p1">При нажатии «Торговаться» между двумя игроками открывается прямой зашифрованный канал через libp2p. Сообщения не проходят через сервера Telegram или Nexus Lab.</p>
+                        <p data-i18n="deal_p2">Покупатель и продавец обмениваются встречными предложениями в реальном времени. Когда стороны достигают соглашения — Nexus Lab проводит атомарный своп (Atomic Swap).</p>
+                        <p class="text-white" data-i18n="deal_p3">Предметы и токены меняются мгновенно и безопасно. Без риска скама.</p>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-6 mt-8 md:mt-0">
+                    <img src="assets/gifs/4.gif" class="pitch-visual mx-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISUAL STORYTELLING WITH GIFS -->
+    <section class="presentation-section border-b border-white/10 bg-[#0a0a0a]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="section-label mb-3">IN ACTION</div>
+                <h3 class="big-statement" data-i18n="visual_title">Как это выглядит на практике</h3>
+            </div>
+
+            <div class="space-y-16">
+                <!-- 2.gif - PVP -->
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <div class="text-xs font-semibold text-blue-400 tracking-widest mb-2">PVP MULTIPLAYER</div>
+                        <div class="text-2xl font-semibold leading-tight mb-4" data-i18n="visual_pvp_title">Настоящие бои в распределённой сети</div>
+                        <div class="text-white/70" data-i18n="visual_pvp_text">Каждый матч проходит с криптографической защитой и валидацией участников куба. Никаких лагов из-за центрального сервера и невозможности подделать исход.</div>
+                    </div>
+                    <div><img src="assets/gifs/2.gif" class="pitch-visual"></div>
+                </div>
+
+                <!-- 3.gif - Content -->
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div class="order-2 md:order-1"><img src="assets/gifs/3.gif" class="pitch-visual"></div>
+                    <div class="order-1 md:order-2">
+                        <div class="text-xs font-semibold text-blue-400 tracking-widest mb-2">GROWTH ENGINE</div>
+                        <div class="text-2xl font-semibold leading-tight mb-4" data-i18n="visual_content_title">Контент-машина и органический рост</div>
+                        <div class="text-white/70" data-i18n="visual_content_text">Мы создаём полноценную вселенную через 2-сезонный анимационный сериал. Из него формируется постоянный поток высококачественного органического контента для Reels и Shorts.</div>
+                    </div>
+                </div>
+
+                <!-- 5.gif - Tournaments -->
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <div class="text-xs font-semibold text-blue-400 tracking-widest mb-2" data-i18n="visual_tournaments_label">COMPETITIVE LAYER</div>
+                        <div class="text-2xl font-semibold leading-tight mb-4" data-i18n="visual_tournaments_title">Турниры с реальным призовым фондом</div>
+                        <div class="text-white/70" data-i18n="visual_tournaments_text">Регулярные соревнования с прозрачным распределением призов. Победители получают как финансовое вознаграждение, так и статус в экосистеме. Всё фиксируется и исполняется через смарт-контракты.</div>
+                    </div>
+                    <div><img src="assets/gifs/5.gif" class="pitch-visual"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OWNERSHIP -->
+    <section class="presentation-section border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="section-label mb-3">TRUE OWNERSHIP</div>
+            <h3 class="big-statement mb-8" data-i18n="ownership_title">Активы, которыми ты действительно владеешь</h3>
+            
+            <div class="max-w-[460px] mx-auto mb-8">
+                <img src="assets/gifs/5.gif" class="rounded-3xl mx-auto">
+            </div>
+            
+            <div class="max-w-md mx-auto text-white/70" data-i18n="ownership_text">
+                Каждый значимый предмет существует одновременно как физический артефакт и как NFT с криптографической защитой. Полная история владения. Возможность продажи на открытом рынке.
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-20 text-center border-b border-white/10">
+        <div class="max-w-lg mx-auto px-6">
+            <div class="text-xs tracking-[3px] text-white/50 mb-5" data-i18n="cta_label">ВРЕМЯ ВЕРНУТЬСЯ К НАСТОЯЩИМ БОЯМ</div>
+            
+            <h2 class="text-6xl font-display tracking-[-2.2px] leading-none mb-8" data-i18n="cta_title">Готов проверить<br>свою интуицию?</h2>
+            
+            <a href="https://t.me/DON_Fight_Arena_bot?game=don_fight" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-x-3 bg-white text-black px-14 py-[17px] rounded-2xl text-lg font-semibold hover:bg-white/95 transition"
+               data-i18n="cta_button">
+                <i class="fa-brands fa-telegram text-xl"></i>
+                <span>Запустить DON Fight Arena</span>
+            </a>
+            
+            <div class="mt-6 text-xs text-white/40" data-i18n="cta_footer">Полностью работает внутри Telegram • Минимальное потребление данных</div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-xs text-white/40 tracking-wider">
+        DON FIGHT ARENA • CUBE NETWORK • 2026
+    </footer>
+
+    <script>
+        // Music Controller
+        let musicPlaying = false;
+        const audio = document.getElementById('bg-music');
+        const icon = document.getElementById('music-icon');
+        const textEl = document.getElementById('music-text');
+
+        function toggleMusic() {
+            if (!musicPlaying) {
+                audio.play().then(() => {
+                    musicPlaying = true;
+                    icon.classList.remove('fa-volume-up');
+                    icon.classList.add('fa-volume-mute');
+                    textEl.textContent = (currentLang === 'en') ? 'Music Off' : 'Выкл. музыку';
+                }).catch(() => alert('Не удалось воспроизвести музыку. Проверьте файл.'));
+            } else {
+                audio.pause();
+                musicPlaying = false;
+                icon.classList.remove('fa-volume-mute');
+                icon.classList.add('fa-volume-up');
+                textEl.textContent = (currentLang === 'en') ? 'MUSIC' : 'Вкл. музыку';
+            }
+        }
+
+        // 6-Bit Interactive System
+        const zones = ['head', 'chest', 'stomach'];
+        let labels = { head: 'ГОЛОВА', chest: 'ГРУДЬ', stomach: 'ЖИВОТ' };
+        let defense = { head: true, chest: false, stomach: true };
+        let attack = { head: true, chest: true, stomach: false };
+
+        function createZoneButtons(containerId, isDefense, state) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            zones.forEach(zone => {
+                const btn = document.createElement('button');
+                btn.className = `flex-1 py-3 text-xs font-semibold rounded-2xl border transition-all active:scale-[0.975] border-white/10`;
+                btn.textContent = labels[zone];
+                
+                if (state[zone]) {
+                    btn.style.background = isDefense ? '#3b82f6' : '#ef4444';
+                    btn.style.borderColor = isDefense ? '#3b82f6' : '#ef4444';
+                }
+                
+                btn.onclick = () => {
+                    state[zone] = !state[zone];
+                    updateAllButtons();
+                    updateCodeDisplay();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function updateAllButtons() {
+            const defContainer = document.getElementById('defense-zones');
+            const atkContainer = document.getElementById('attack-zones');
+            
+            Array.from(defContainer.children).forEach((btn, i) => {
+                const z = zones[i];
+                btn.style.background = defense[z] ? '#3b82f6' : '';
+                btn.style.borderColor = defense[z] ? '#3b82f6' : '';
+            });
+            
+            Array.from(atkContainer.children).forEach((btn, i) => {
+                const z = zones[i];
+                btn.style.background = attack[z] ? '#ef4444' : '';
+                btn.style.borderColor = attack[z] ? '#ef4444' : '';
+            });
+        }
+
+        function updateCodeDisplay() {
+            const defBits = zones.map(z => defense[z] ? '1' : '0').join('');
+            const atkBits = zones.map(z => attack[z] ? '1' : '0').join('');
+            const code = `${defBits} ${atkBits}`;
+            
+            const display = document.getElementById('code-display');
+            if (display) display.innerHTML = code;
+        }
+
+        function randomizeCode() {
+            zones.forEach(z => {
+                defense[z] = Math.random() > 0.48;
+                attack[z] = Math.random() > 0.48;
+            });
+            if (!Object.values(defense).some(v => v)) defense.chest = true;
+            if (!Object.values(attack).some(v => v)) attack.head = true;
+            
+            updateAllButtons();
+            updateCodeDisplay();
+        }
+
+        function initInteractiveCode() {
+            createZoneButtons('defense-zones', true, defense);
+            createZoneButtons('attack-zones', false, attack);
+            updateAllButtons();
+            updateCodeDisplay();
+
+            const display = document.getElementById('code-display');
+            if (display) {
+                display.onclick = () => {
+                    navigator.clipboard.writeText(display.textContent.trim()).then(() => {
+                        const original = display.innerHTML;
+                        const copiedText = translations[currentLang]?.copied || 'СКОПИРОВАНО';
+                        display.innerHTML = copiedText;
+                        setTimeout(() => display.innerHTML = original, 850);
+                    });
+                };
+            }
+        }
+
+        function initKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key.toLowerCase() === 'r') randomizeCode();
+                if (e.key.toLowerCase() === 'm') toggleMusic();
+            });
+        }
+
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        function init() {
+            initInteractiveCode();
+            initKeyboardShortcuts();
+            initSmoothScroll();
+            
+            // Language system
+            initLanguage();
+            
+            // Performance note for heavy GIFs
+            console.log('%c[DON Fight] Для лучшей производительности в Telegram рекомендуется оптимизировать GIF-файлы.', 'color:#555');
+        }
+
+        window.onload = init;
+
+        // ==================== LANGUAGE SWITCHING ====================
+        const translations = {
+            ru: {
+                // Nav
+                nav_gameplay: "Геймплей",
+                nav_security: "Безопасность",
+                nav_architecture: "Архитектура",
+                nav_play: "Открыть в Telegram",
+
+                // Hero
+                hero_subtitle: "Тактический файтинг, построенный на принципах<br>Web3: криптографическая честность, настоящая собственность и децентрализованное доверие.",
+                hero_cta_play: "Запустить в Telegram",
+                hero_cta_learn: "Изучить механики",
+                hero_badge: "РАБОТАЕТ КАК TELEGRAM MINI APP • БЕЗ ЗАГРУЗКИ",
+
+                // Gameplay
+                gameplay_title: "Возрождение классики.<br>Тактический файтинг с простой механикой.",
+                gameplay_p1: "Каждый раунд игрок выбирает комбинацию из трёх зон защиты и трёх зон атаки. Это и есть 6-битный код. Побеждает тот, кто лучше прочитал намерения противника.",
+                gameplay_p2: "Здесь нет спама комбо и реакции на миллисекунды. Здесь решает способность предугадывать, блефовать и управлять стаминой. Один неверный выбор — и ты открываешься под решающий удар.",
+                gameplay_feel_title: "Что чувствует игрок:",
+                gameplay_feel_1: "Постоянное напряжение: «Куда он ударит в этот раз?»",
+                gameplay_feel_2: "Глубокую тактическую дуэль внутри каждого матча",
+                gameplay_feel_3: "Реальные последствия каждого решения — без рандома",
+                gameplay_try: "ПОПРОБУЙТЕ САМИ",
+                gameplay_code_label: "ВАШ КОД",
+                gameplay_video_label: "REAL GAMEPLAY",
+                gameplay_video_title: "Как это выглядит в игре",
+                gameplay_video_sub: "Воспроизведите видео, чтобы увидеть реальный геймплей",
+                zone_defense: "ЗАЩИТА",
+                zone_attack: "АТАКА",
+
+                // Security
+                security_title: "Честность, встроенная в инфраструктуру",
+                security_sub: "В DON Fight Arena результат боя не зависит от доверия к серверу. Он криптографически подтверждается участниками самой игры.",
+                security_crypto_title: "КРИПТОГРАФИЧЕСКАЯ ЧЕСТНОСТЬ",
+                security_crypto_1: "Каждое действие игрока подписывается его приватным ключом.",
+                security_crypto_2: "Все участники куба получают данные о ходе и независимо выполняют механику боя.",
+                security_crypto_3: "Если 80% куба пришли к одинаковому результату — он считается финальным и неоспоримым.",
+                security_anticheat_title: "ANTI-CHEAT НА УРОВНЕ СЕТИ",
+                security_anticheat_1: "При подозрительном поведении 20–30 валидаторов автоматически формируют Fraud Proof.",
+                security_anticheat_2: "Система мгновенно реагирует: читер дисквалифицируется, его ставка аннулируется.",
+                security_anticheat_3: "Нет центрального сервера, который можно взломать или подкупить.",
+
+                // Architecture
+                architecture_title: "Шардинг на уровне геймплея",
+                architecture_intro: "Вместо того чтобы загружать всех игроков на один центральный сервер, мы делим участников турнира на независимые «кубы» по 100–200 человек. Каждый куб работает как мини-сеть.",
+
+                // Settlement
+                settlement_title: "«Верховный Судья» — смарт-контракт",
+                settlement_text: "Смарт-контракт не вмешивается в процесс боя. Он получает только финальный отчёт куба, подписанный большинством его участников (мультисиг).<br><br>Если куб подтвердил, что игрок победил — Nexus Lab исполняет выплату в DON. Без доверия. Без возможности манипуляции.",
+
+                // Nexus Deal
+                deal_title: "Nexus Deal — P2P-рынок без посредников",
+                deal_p1: "При нажатии «Торговаться» между двумя игроками открывается прямой зашифрованный канал через libp2p. Сообщения не проходят через сервера Telegram или Nexus Lab.",
+                deal_p2: "Покупатель и продавец обмениваются встречными предложениями в реальном времени. Когда стороны достигают соглашения — Nexus Lab проводит атомарный своп (Atomic Swap).",
+                deal_p3: "Предметы и токены меняются мгновенно и безопасно. Без риска скама.",
+
+                // Visual
+                visual_title: "Как это выглядит на практике",
+                visual_pvp_title: "Настоящие бои в распределённой сети",
+                visual_pvp_text: "Каждый матч проходит с криптографической защитой и валидацией участников куба. Никаких лагов из-за центрального сервера и невозможности подделать исход.",
+                visual_content_title: "Контент-машина и органический рост",
+                visual_content_text: "Мы создаём полноценную вселенную через 2-сезонный анимационный сериал. Из него формируется постоянный поток высококачественного органического контента для Reels и Shorts.",
+                visual_tournaments_label: "COMPETITIVE LAYER",
+                visual_tournaments_title: "Турниры с реальным призовым фондом",
+                visual_tournaments_text: "Регулярные соревнования с прозрачным распределением призов. Победители получают как финансовое вознаграждение, так и статус в экосистеме. Всё фиксируется и исполняется через смарт-контракты.",
+
+                // Ownership
+                ownership_title: "Активы, которыми ты действительно владеешь",
+                ownership_text: "Каждый значимый предмет существует одновременно как физический артефакт и как NFT с криптографической защитой. Полная история владения. Возможность продажи на открытом рынке.",
+
+                // CTA
+                cta_label: "ВРЕМЯ ВЕРНУТЬСЯ К НАСТОЯЩИМ БОЯМ",
+                cta_title: "Готов проверить<br>свою интуицию?",
+                cta_button: "Запустить DON Fight Arena",
+                cta_footer: "Полностью работает внутри Telegram • Минимальное потребление данных",
+
+                // Misc
+                music: "МУЗЫКА",
+                copied: "СКОПИРОВАНО",
+            },
+
+            en: {
+                // Nav
+                nav_gameplay: "Gameplay",
+                nav_security: "Security",
+                nav_architecture: "Architecture",
+                nav_play: "Open in Telegram",
+
+                // Hero
+                hero_subtitle: "Tactical fighting built on Web3 principles:<br>cryptographic fairness, true ownership, and decentralized trust.",
+                hero_cta_play: "Launch in Telegram",
+                hero_cta_learn: "Explore Mechanics",
+                hero_badge: "TELEGRAM MINI APP • ZERO DOWNLOAD",
+
+                // Gameplay
+                gameplay_title: "The return of classic.<br>Tactical fighting with simple mechanics.",
+                gameplay_p1: "Each round, the player selects a combination of three defense zones and three attack zones. This is the 6-bit code. The winner is the one who better reads their opponent’s intentions.",
+                gameplay_p2: "There is no combo spam or millisecond reactions. What matters is the ability to anticipate, bluff, and manage stamina. One wrong choice — and you’re open to a decisive strike.",
+                gameplay_feel_title: "What the player feels:",
+                gameplay_feel_1: "Constant tension: “Where will they strike this time?”",
+                gameplay_feel_2: "A deep tactical duel in every match",
+                gameplay_feel_3: "Real consequences for every decision — no randomness",
+                gameplay_try: "TRY IT YOURSELF",
+                gameplay_code_label: "YOUR CODE",
+                gameplay_video_label: "REAL GAMEPLAY",
+                gameplay_video_title: "What it looks like in the game",
+                gameplay_video_sub: "Watch the video to see actual gameplay",
+                zone_defense: "DEFENSE",
+                zone_attack: "ATTACK",
+
+                // Security
+                security_title: "Fairness built into the infrastructure",
+                security_sub: "In DON Fight Arena, the outcome of a fight does not depend on trusting a server. It is cryptographically verified by the players themselves.",
+                security_crypto_title: "CRYPTOGRAPHIC FAIRNESS",
+                security_crypto_1: "Every player action is signed with their private key.",
+                security_crypto_2: "All cube participants receive the move data and independently execute the fight mechanics.",
+                security_crypto_3: "If 80% of the cube reaches the same result — it is considered final and indisputable.",
+                security_anticheat_title: "NETWORK-LEVEL ANTI-CHEAT",
+                security_anticheat_1: "If suspicious behavior is detected, 20–30 validators automatically generate a Fraud Proof.",
+                security_anticheat_2: "The system reacts instantly: the cheater is disqualified and their stake is voided.",
+                security_anticheat_3: "There is no central server that can be hacked or bribed.",
+
+                // Architecture
+                architecture_title: "Sharding at the gameplay level",
+                architecture_intro: "Instead of loading all players onto one central server, we divide tournament participants into independent “cubes” of 100–200 people. Each cube operates as its own mini-network.",
+
+                // Settlement
+                settlement_title: "The Supreme Judge — Smart Contract",
+                settlement_text: "The smart contract does not interfere with the fight process. It only receives the final report from the cube, signed by the majority of its participants (multisig).<br><br>If the cube confirms that the player won — Nexus Lab executes the payout in DON. No trust required. No possibility of manipulation.",
+
+                // Nexus Deal
+                deal_title: "Nexus Deal — P2P market without intermediaries",
+                deal_p1: "When a player clicks “Trade”, a direct encrypted channel opens between the two players via libp2p. Messages do not pass through Telegram or Nexus Lab servers.",
+                deal_p2: "The buyer and seller exchange counter-offers in real time. When both parties reach an agreement — Nexus Lab performs an atomic swap.",
+                deal_p3: "Items and tokens are exchanged instantly and safely. No scam risk.",
+
+                // Visual
+                visual_title: "How it looks in practice",
+                visual_pvp_title: "Real fights on a distributed network",
+                visual_pvp_text: "Every match runs with cryptographic protection and validation by cube participants. No lag from a central server and no way to fake the outcome.",
+                visual_content_title: "Content engine and organic growth",
+                visual_content_text: "We are building a full universe through a 2-season animated series. From it, we generate a constant stream of high-quality organic content for Reels and Shorts.",
+                visual_tournaments_label: "COMPETITIVE LAYER",
+                visual_tournaments_title: "Tournaments with a real prize pool",
+                visual_tournaments_text: "Regular competitions with transparent prize distribution. Winners receive both financial rewards and status in the ecosystem. Everything is recorded and executed through smart contracts.",
+
+                // Ownership
+                ownership_title: "Assets you truly own",
+                ownership_text: "Every meaningful item exists both as a physical artifact and as an NFT with cryptographic protection. Full ownership history. Ability to sell on the open market.",
+
+                // CTA
+                cta_label: "TIME TO RETURN TO REAL FIGHTS",
+                cta_title: "Ready to test<br>your intuition?",
+                cta_button: "Launch DON Fight Arena",
+                cta_footer: "Fully works inside Telegram • Minimal data usage",
+
+                // Misc
+                music: "MUSIC",
+                copied: "COPIED",
+            }
+        };
+
+        let currentLang = 'ru';
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+
+            // Update all elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translations[lang][key];
+                    } else {
+                        el.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+
+            // Update 6-bit zone labels
+            updateZoneLabels(lang);
+
+            // Update active state on language buttons
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+            });
+
+            // Update html lang attribute
+            document.documentElement.lang = lang;
+
+            // Update music button text
+            const musicText = document.getElementById('music-text');
+            if (musicText) {
+                if (lang === 'en') {
+                    musicText.textContent = musicPlaying ? 'Music Off' : 'MUSIC';
+                } else {
+                    musicText.textContent = musicPlaying ? 'Выкл. музыку' : 'МУЗЫКА';
+                }
+            }
+
+            // Save preference
+            localStorage.setItem('donfight_lang', lang);
+        }
+
+        function updateZoneLabels(lang) {
+            const zoneLabels = {
+                ru: { head: 'ГОЛОВА', chest: 'ГРУДЬ', stomach: 'ЖИВОТ' },
+                en: { head: 'HEAD', chest: 'CHEST', stomach: 'STOMACH' }
+            };
+
+            if (typeof labels !== 'undefined') {
+                Object.assign(labels, zoneLabels[lang]);
+            }
+
+            // Rebuild the 6-bit buttons with new labels
+            if (typeof createZoneButtons === 'function' && typeof defense !== 'undefined' && typeof attack !== 'undefined') {
+                createZoneButtons('defense-zones', true, defense);
+                createZoneButtons('attack-zones', false, attack);
+                if (typeof updateAllButtons === 'function') updateAllButtons();
+            }
+
+            // Update ЗАЩИТА / АТАКА headers
+            const defHeader = document.querySelector('[data-i18n="zone_defense"]');
+            const atkHeader = document.querySelector('[data-i18n="zone_attack"]');
+            if (defHeader) defHeader.textContent = translations[lang]?.zone_defense || defHeader.textContent;
+            if (atkHeader) atkHeader.textContent = translations[lang]?.zone_attack || atkHeader.textContent;
+        }
+
+        function initLanguage() {
+            // Load saved language or default to Russian
+            const savedLang = localStorage.getItem('donfight_lang') || 'ru';
+            
+            // Set initial active button
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === savedLang);
+            });
+
+            // Apply language
+            setLanguage(savedLang);
+
+            // Set initial music button text according to language
+            const musicText = document.getElementById('music-text');
+            if (musicText) {
+                musicText.textContent = (savedLang === 'en') ? 'MUSIC' : 'МУЗЫКА';
+            }
+        }
+
+        // Expose for debugging
+        window.setDonFightLanguage = setLanguage;
+    </script>
+</body>
+</html>
